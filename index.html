@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loyiha · Tarbiya · Qobiliyat — Bo‘ronova D.E. magistrlik tadqiqoti</title>
+<meta name="description" content="“Boshlang‘ich ta’limda tarbiya” fanini loyiha asosida o‘qitish orqali talabalarda kasbiy qobiliyatlarni shakllantirish — tadqiqot pasporti, pedagogik model va interaktiv metodika.">
+<meta name="theme-color" content="#0A1530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1530'/%3E%3Cpath d='M32 8l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='%23E0A030'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230A1530'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="brand" aria-label="Bosh sahifa">
+      <svg viewBox="0 0 40 40" class="brand__mark" aria-hidden="true"><use href="#girih"/></svg>
+      <span class="brand__text"><b>Loyiha·Tarbiya</b><small>magistrlik tadqiqoti</small></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Bo‘limlar">
+      <a href="#pasport">Pasport</a>
+      <a href="#manbalar">Manbalar</a>
+      <a href="#model">Model</a>
+      <a href="#bosqichlar">Bosqichlar</a>
+      <a href="#taqvim">Taqvim</a>
+      <a href="#loyihalar">Loyihalar</a>
+      <a href="#lab" class="nav__cta">Laboratoriya</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Menyu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- SVG sprite: girih yulduzi -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="girih" viewBox="0 0 40 40">
+      <path d="M20 2l4.2 9.8L34 7.6l-4.2 9.8L39.6 21l-9.8 4.2L34 35l-9.8-4.2L20 40.6l-4.2-9.8L6 35l4.2-9.8L.4 21l9.8-4.2L6 7.6l9.8 4.2z" fill="currentColor"/>
+      <circle cx="20" cy="21" r="5" fill="var(--mark-hole,#0A1530)"/>
+    </symbol>
+    <pattern id="tile" width="80" height="80" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M40 8l9 18 18-9-9 18 18 9-18 9 9 18-18-9-9 18-9-18-18 9 9-18-18-9 18-9-9-18 18 9z"/>
+        <circle cx="40" cy="40" r="10"/>
+        <path d="M0 0l12 12M80 0L68 12M0 80l12-12M80 80L68 68"/>
+      </g>
+    </pattern>
+  </defs>
+</svg>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="hero__tile" aria-hidden="true"><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--pill"><span class="dot"></span> 60110400 — Boshlang‘ich ta’lim</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Loyiha —</span></span>
+        <span class="line"><span>bo‘lajak o‘qituvchi</span></span>
+        <span class="line"><span><em class="hl">qobiliyatining</em></span></span>
+        <span class="line"><span><em>ustaxonasi</em></span></span>
+      </h1>
+      <p class="hero__lead">“Boshlang‘ich ta’limda tarbiya” fanini <b>loyiha asosida o‘qitish</b> orqali bo‘lajak boshlang‘ich sinf o‘qituvchilarida <b>kasbiy qobiliyatlarni shakllantirish</b> — ilmiy asos, pedagogik model va ishlaydigan metodika bir joyda.</p>
+      <div class="hero__actions">
+        <a href="#model" class="btn btn--gold">Metodikani ko‘rish <span aria-hidden="true">→</span></a>
+        <a href="#diagnostika" class="btn btn--ghost">O‘zimni baholash</a>
+      </div>
+      <div class="hero__author">
+        <div class="avatar" aria-hidden="true">DB</div>
+        <div><b>Bo‘ronova Dildora Erali qizi</b><span>PEM-707-25 · Iqtisodiyot va pedagogika universiteti, Qarshi</span></div>
+      </div>
+    </div>
+
+    <div class="hero__art" aria-label="Kasbiy qobiliyatning besh komponenti">
+      <svg id="rosette" viewBox="-260 -260 520 520" role="img" aria-labelledby="rosetteTitle">
+        <title id="rosetteTitle">Besh komponentli kasbiy qobiliyat rozetkasi</title>
+      </svg>
+      <div class="hero__caption" id="rosetteCaption"><span>Komponent ustiga olib boring</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats">
+      <div><dt><span data-count="5">0</span></dt><dd>blokli pedagogik model</dd></div>
+      <div><dt><span data-count="5">0</span></dt><dd>qobiliyat komponenti</dd></div>
+      <div><dt><span data-count="5">0</span></dt><dd>loyiha bosqichi</dd></div>
+      <div><dt><span data-count="15">0</span></dt><dd>haftalik taqvim</dd></div>
+      <div><dt><span data-count="6">0</span></dt><dd>tayyor loyiha</dd></div>
+      <div><dt><span data-count="12">0</span></dt><dd>pedagogik metod</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Muammo</span><i>✦</i><span>Reja</span><i>✦</i><span>Izlanish</span><i>✦</i><span>Mahsulot</span><i>✦</i><span>Taqdimot</span><i>✦</i><span>Refleksiya</span><i>✦</i>
+    <span>Muammo</span><i>✦</i><span>Reja</span><i>✦</i><span>Izlanish</span><i>✦</i><span>Mahsulot</span><i>✦</i><span>Taqdimot</span><i>✦</i><span>Refleksiya</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ I. PASPORT ============ -->
+<section class="sec" id="pasport">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">I</span>
+      <div>
+        <p class="eyebrow">Tadqiqot pasporti</p>
+        <h2>Nima uchun aynan <em>hozir</em> va aynan <em>shu fan</em>?</h2>
+      </div>
+    </header>
+
+    <div class="pass-grid">
+      <article class="card card--relevance reveal">
+        <h3 class="card__title">Mavzuning dolzarbligi</h3>
+        <p class="muted">Uch ko‘lamda — dunyo, MDH va O‘zbekiston tajribasida.</p>
+        <div class="tabs" role="tablist" aria-label="Dolzarblik ko‘lami">
+          <button role="tab" aria-selected="true" aria-controls="tab-xorij" id="t-xorij">Xorij</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-mdh" id="t-mdh" tabindex="-1">MDH</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-uz" id="t-uz" tabindex="-1">O‘zbekiston</button>
+          <span class="tabs__ink" aria-hidden="true"></span>
+        </div>
+        <div class="tabpanels">
+          <div role="tabpanel" id="tab-xorij" aria-labelledby="t-xorij">
+            <p>AQSh, Buyuk Britaniya, Finlyandiya, Janubiy Koreya oliy pedagogik ta’limida PBL kompetensiyaviy yondashuvning markaziy elementi. <b>J. Dewey, W. Kilpatrick, T. Markham, J. Larmer</b> tadqiqotlari uning kasbiy muammolarni hal qilish, jamoada ishlash, tanqidiy va reflektiv fikrlashni rivojlantirishini isbotlagan.</p>
+            <p class="chip-row"><span class="chip">UNESCO</span><span class="chip">OECD</span><span class="chip">21-asr kompetensiyalari</span></p>
+          </div>
+          <div role="tabpanel" id="tab-mdh" aria-labelledby="t-mdh" hidden>
+            <p>Rossiya, Qozog‘iston, Belarusda PBL pedagogika va boshlang‘ich ta’lim yo‘nalishlarida joriy etilmoqda. <b>V.V. Guzeev, A.V. Xutorskoy, N.Yu. Paxomova</b> uni kasbiy tayyorgarlik, pedagogik dizayn va tarbiyaviy faoliyatni rejalashtirish vositasi deb biladi.</p>
+            <p class="gap"><b>Ilmiy bo‘shliq:</b> yondashuv aynan <em>tarbiya fanlari</em> kontekstida metodik jihatdan yetarlicha tizimlashtirilmagan.</p>
+          </div>
+          <div role="tabpanel" id="tab-uz" aria-labelledby="t-uz" hidden>
+            <p>Oliy ta’limdagi islohotlar — kompetensiyaviy yondashuv, zamonaviy pedagogik texnologiyalar, tarbiyaviy ishlar samaradorligi. «Yangi O‘zbekiston» taraqqiyot strategiyasida <b>ta’lim va tarbiya uzviyligi</b>, bo‘lajak o‘qituvchilarning kasbiy va ma’naviy kompetensiyalari ustuvor vazifa sifatida belgilangan.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--goal reveal">
+        <svg class="card__bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+        <p class="eyebrow eyebrow--light">Tadqiqot maqsadi</p>
+        <p class="goal">60110400 — Boshlang‘ich ta’lim yo‘nalishidagi “Boshlang‘ich ta’limda tarbiya” fanini loyiha asosida o‘qitish orqali talabalarda kasbiy qobiliyatlarni shakllantirishning <em>pedagogik imkoniyatlarini aniqlash</em>, ilmiy-nazariy asoslash va <em>metodik tavsiyalar</em> ishlab chiqish.</p>
+      </article>
+
+      <article class="card card--tasks reveal">
+        <h3 class="card__title">Tadqiqot vazifalari</h3>
+        <ol class="tasks">
+          <li><span>Tahlil</span>Kasbiy qobiliyatlar muammosining ilmiy-nazariy asoslari va PBL’ning pedagogik mohiyatini xorij, MDH va O‘zbekiston olimlari tadqiqotlari asosida tahlil qilish.</li>
+          <li><span>O‘rganish</span>“Boshlang‘ich ta’limda tarbiya” fanining mazmuni va o‘qitish amaliyotini o‘rganib, loyiha asosida o‘qitish imkoniyatlarini aniqlash.</li>
+          <li><span>Loyihalash</span>Kasbiy qobiliyatlarni shakllantirishga yo‘naltirilgan pedagogik model va metodik ta’minotni ishlab chiqish.</li>
+          <li><span>Isbotlash</span>Model va metodika samaradorligini tajriba-sinov orqali aniqlab, ilmiy-amaliy xulosa va tavsiyalar berish.</li>
+        </ol>
+      </article>
+
+      <article class="card card--orbit reveal">
+        <h3 class="card__title">Obyekt va predmet</h3>
+        <div class="orbit">
+          <button class="orbit__ring orbit__ring--outer" data-op="obj" aria-pressed="true">
+            <span>Obyekt</span>
+          </button>
+          <button class="orbit__ring orbit__ring--inner" data-op="pred" aria-pressed="false">
+            <span>Predmet</span>
+          </button>
+        </div>
+        <div class="orbit__text" aria-live="polite">
+          <p data-op-text="obj"><b>Obyekt —</b> oliy ta’lim muassasalarida 60110400 — Boshlang‘ich ta’lim yo‘nalishi talabalarini tayyorlash jarayoni, xususan “Boshlang‘ich ta’limda tarbiya” fanini o‘qitish jarayoni.</p>
+          <p data-op-text="pred" hidden><b>Predmet —</b> fanni loyiha asosida o‘qitish jarayonida talabalarda kasbiy qobiliyatlarni shakllantirishning mazmuni, shakllari, metodlari va pedagogik shart-sharoitlari.</p>
+        </div>
+      </article>
+
+      <article class="card card--methods reveal">
+        <h3 class="card__title">Tadqiqot metodlari</h3>
+        <div class="mgroups">
+          <div class="mgroup" style="--c:var(--lapis)"><b>Nazariy</b><span>Adabiyotlar tahlili, taqqoslash, tizimlashtirish, umumlashtirish</span></div>
+          <div class="mgroup" style="--c:var(--turq)"><b>Empirik</b><span>Pedagogik kuzatish, suhbat, anketa, test</span></div>
+          <div class="mgroup" style="--c:var(--saffron)"><b>Tajriba-sinov</b><span>Diagnostik → shakllantiruvchi → nazorat bosqichlari</span></div>
+          <div class="mgroup" style="--c:var(--pom)"><b>Matematik-statistik</b><span>Natijalarni statistik qayta ishlash va samaradorlikni baholash</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANBALAR ============ -->
+<section class="sec sec--sand" id="manbalar">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">II</span>
+      <div>
+        <p class="eyebrow">Adabiyotlar tahlili · vorisiylik tamoyili</p>
+        <h2>Biz kimlarning <em>yelkasida</em> turibmiz</h2>
+        <p class="sec__lead">Sharq allomalaridan zamonaviy PBL tadqiqotchilarigacha — tadqiqotning ilmiy ildizlari. Guruhni tanlang yoki ism ustiga olib boring.</p>
+      </div>
+    </header>
+
+    <div class="filters reveal" role="group" aria-label="Olimlar guruhi">
+      <button class="pill is-on" data-sg="all">Barchasi</button>
+      <button class="pill" data-sg="sharq">Sharq allomalari</button>
+      <button class="pill" data-sg="xorij">Xorij · PBL</button>
+      <button class="pill" data-sg="mdh">Rus va MDH</button>
+      <button class="pill" data-sg="uz">O‘zbek olimlari</button>
+    </div>
+    <div class="scholars reveal" id="scholars"></div>
+
+    <aside class="gapnote reveal">
+      <div class="gapnote__icon" aria-hidden="true">?</div>
+      <div>
+        <h3>Tahlil xulosasi — ilmiy bo‘shliq</h3>
+        <p>Bo‘lajak o‘qituvchilarning kasbiy-shaxsiy rivojlanishi, pedagogik mahorati va o‘quv jarayonini loyihalash ko‘nikmalari keng o‘rganilgan. Biroq <b>“Boshlang‘ich ta’limda tarbiya” fanini loyiha asosida o‘qitish orqali kasbiy qobiliyatlarni shakllantirish</b> maxsus tadqiqot obyekti sifatida tizimli o‘rganilmagan — ushbu ish aynan shu bo‘shliqni to‘ldiradi.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ III. MODEL ============ -->
+<section class="sec sec--ink" id="model">
+  <svg class="sec__tile" aria-hidden="true"><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">III</span>
+      <div>
+        <p class="eyebrow eyebrow--light">Metodika · pedagogik model</p>
+        <h2>Ijtimoiy buyurtmadan — <em>kasbiy qobiliyatli</em> bitiruvchigacha</h2>
+        <p class="sec__lead">Struktura-funksional model besh blokdan iborat. Natijaviy blokdan maqsadli blokka qaytuvchi teskari aloqa modelni tirik va o‘zini takomillashtiruvchi qiladi.</p>
+      </div>
+    </header>
+
+    <div class="model reveal">
+      <div class="model__diagram">
+        <svg id="modelSvg" viewBox="0 0 560 560" role="group" aria-label="Pedagogik model sxemasi"></svg>
+      </div>
+      <div class="model__panel" id="modelPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KOMPONENTLAR ============ -->
+<section class="sec" id="komponentlar">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">IV</span>
+      <div>
+        <p class="eyebrow">Shakllantiriladigan natija</p>
+        <h2>Kasbiy qobiliyatning <em>besh</em> komponenti</h2>
+        <p class="sec__lead">Loyiha faoliyati bo‘lajak boshlang‘ich sinf o‘qituvchisining barcha komponentlarini muvozanatli rivojlantiradi.</p>
+      </div>
+    </header>
+    <div class="comps reveal" id="comps" role="tablist" aria-label="Komponentlar"></div>
+    <div class="comp-detail reveal" id="compDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ BOSQICHLAR ============ -->
+<section class="sec sec--sand" id="bosqichlar">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">V</span>
+      <div>
+        <p class="eyebrow">Metodika · texnologiya</p>
+        <h2>Loyiha faoliyatining <em>besh</em> bosqichi</h2>
+        <p class="sec__lead">Har bir loyiha muammodan boshlanib, refleksiya bilan yakunlanadi — uzluksiz pedagogik monitoring ostida.</p>
+      </div>
+    </header>
+    <div class="stepper reveal" id="stepper" role="tablist" aria-label="Bosqichlar">
+      <div class="stepper__rail" aria-hidden="true"><span id="stepFill"></span></div>
+    </div>
+    <div class="step-detail reveal" id="stepDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ TAQVIM ============ -->
+<section class="sec" id="taqvim">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">VI</span>
+      <div>
+        <p class="eyebrow">Semestr xaritasi</p>
+        <h2><em>15 hafta</em> — bitta loyihaning to‘liq hayoti</h2>
+        <p class="sec__lead">“Boshlang‘ich ta’limda tarbiya” fani bo‘yicha bir semestrda loyiha faoliyati qanday tashkil etiladi. Haftani tanlang.</p>
+      </div>
+    </header>
+    <div class="legend reveal" id="legend"></div>
+    <div class="cal reveal">
+      <div class="cal__weeks" id="calWeeks" role="listbox" aria-label="Haftalar"></div>
+      <div class="cal__detail" id="calDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOYIHALAR ============ -->
+<section class="sec sec--sand" id="loyihalar">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">VII</span>
+      <div>
+        <p class="eyebrow">Loyiha topshiriqlari banki</p>
+        <h2>Fan mavzusi → <em>real kasbiy vazifa</em></h2>
+        <p class="sec__lead">Har bir loyiha muayyan komponentni nishonga oladi. Kartani ochib, bosqichlar, mahsulot va baholash mezonlarini ko‘ring.</p>
+      </div>
+    </header>
+    <div class="projects reveal" id="projects"></div>
+  </div>
+</section>
+
+<!-- ============ METODLAR + RUBRIKA ============ -->
+<section class="sec" id="metodlar">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">VIII</span>
+      <div>
+        <p class="eyebrow">Metodik blok · vositalar</p>
+        <h2>Metodlar kutubxonasi va <em>rubrika</em></h2>
+        <p class="sec__lead">Bosqich va komponent bo‘yicha mos metodni toping — so‘ng loyihani rubrika asosida baholab ko‘ring.</p>
+      </div>
+    </header>
+
+    <div class="mlib reveal">
+      <div class="mlib__filters">
+        <div class="fgroup" role="group" aria-label="Bosqich bo‘yicha"><span class="flabel">Bosqich</span><div id="fStage" class="pills"></div></div>
+        <div class="fgroup" role="group" aria-label="Komponent bo‘yicha"><span class="flabel">Komponent</span><div id="fSkill" class="pills"></div></div>
+      </div>
+      <div class="mlib__grid" id="methods"></div>
+      <p class="mlib__empty" id="methodsEmpty" hidden>Bu kombinatsiya uchun metod yo‘q — filtrni kengaytiring.</p>
+    </div>
+
+    <div class="rubric reveal" id="rubrika">
+      <div class="rubric__table">
+        <div class="rubric__head">
+          <h3>Loyiha baholash rubrikasi</h3>
+          <p class="muted">Har bir mezon bo‘yicha darajani tanlang — ball avtomatik hisoblanadi.</p>
+        </div>
+        <div id="rubricRows"></div>
+      </div>
+      <div class="rubric__score">
+        <div class="gauge">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <path d="M20 110a80 80 0 0 1 160 0" class="gauge__bg"/>
+            <path d="M20 110a80 80 0 0 1 160 0" class="gauge__fg" id="gaugeFg"/>
+          </svg>
+          <div class="gauge__val"><b id="rScore">0</b><span>/ 100</span></div>
+        </div>
+        <p class="rubric__grade" id="rGrade">Mezonlarni baholang</p>
+        <p class="rubric__scale">86–100 a’lo · 71–85 yaxshi · 55–70 qoniqarli</p>
+        <button class="btn btn--line btn--sm" id="rReset">Tozalash</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATORIYA ============ -->
+<section class="sec sec--ink" id="lab">
+  <svg class="sec__tile" aria-hidden="true"><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sec__num">IX</span>
+      <div>
+        <p class="eyebrow eyebrow--light">Interaktiv laboratoriya</p>
+        <h2>O‘lchang, mashq qiling, <em>tekshiring</em></h2>
+        <p class="sec__lead">Diagnostik bosqich vositalari: kasbiy qobiliyat diagnostikasi, tarbiyaviy vaziyat trenajyori va bilim testi.</p>
+      </div>
+    </header>
+
+    <div class="labtabs reveal" role="tablist" aria-label="Laboratoriya">
+      <button role="tab" aria-selected="true" aria-controls="lab-diag" id="lt-diag"><b>01</b> Diagnostika</button>
+      <button role="tab" aria-selected="false" aria-controls="lab-case" id="lt-case" tabindex="-1"><b>02</b> Vaziyat trenajyori</button>
+      <button role="tab" aria-selected="false" aria-controls="lab-quiz" id="lt-quiz" tabindex="-1"><b>03</b> Bilim testi</button>
+    </div>
+
+    <div class="labpanels reveal">
+      <!-- Diagnostika -->
+      <div class="labpanel" role="tabpanel" id="lab-diag" aria-labelledby="lt-diag">
+        <span id="diagnostika" class="anchor"></span>
+        <div class="diag" id="diag"></div>
+      </div>
+      <!-- Trenajyor -->
+      <div class="labpanel" role="tabpanel" id="lab-case" aria-labelledby="lt-case" hidden>
+        <div class="trainer" id="trainer"></div>
+      </div>
+      <!-- Quiz -->
+      <div class="labpanel" role="tabpanel" id="lab-quiz" aria-labelledby="lt-quiz" hidden>
+        <div class="quiz" id="quiz"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADABIYOTLAR ============ -->
+<section class="sec" id="adabiyotlar">
+  <div class="wrap wrap--narrow">
+    <header class="sec__head reveal">
+      <span class="sec__num">X</span>
+      <div>
+        <p class="eyebrow">Foydalanilgan adabiyotlar</p>
+        <h2>Manbalar ro‘yxati</h2>
+      </div>
+    </header>
+    <ol class="biblio reveal" id="biblio"></ol>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <div class="foot__brand"><svg viewBox="0 0 40 40" class="brand__mark" aria-hidden="true"><use href="#girih"/></svg> Loyiha·Tarbiya</div>
+      <p class="foot__about">“Boshlang‘ich ta’limda tarbiya” fanini loyiha asosida o‘qitish orqali talabalarda kasbiy qobiliyatlarni shakllantirish — magistrlik tadqiqotining raqamli ilovasi.</p>
+    </div>
+    <dl class="foot__meta">
+      <div><dt>Muallif</dt><dd>Bo‘ronova Dildora Erali qizi</dd></div>
+      <div><dt>Mutaxassislik</dt><dd>70110102 — Pedagogika, PEM-707-25</dd></div>
+      <div><dt>Kafedra</dt><dd>Pedagogika va o‘qitish metodikasi</dd></div>
+      <div><dt>OTM</dt><dd>Iqtisodiyot va pedagogika universiteti, Qarshi</dd></div>
+    </dl>
+  </div>
+  <div class="wrap foot__bottom">
+    <span>© <span id="year">2025</span> · Ilmiy-tadqiqot ishi, I semestr</span>
+    <a href="#top">Yuqoriga ↑</a>
+  </div>
+</footer>
+
+<!-- Loyiha modali -->
+<dialog class="modal" id="projModal" aria-labelledby="pmTitle">
+  <div class="modal__inner" id="pmBody"></div>
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
