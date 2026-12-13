@@ -36,11 +36,11 @@ const MODEL = [
     text: "Muammoli, izlanish, hamkorlik va reflektiv metodlarning uyg‘unligi. Pedagog bilim uzatuvchidan fasilitatorga aylanadi.",
     items: ["Loyiha faoliyatining 5 bosqichi", "Muammoli va izlanishli metodlar", "Hamkorlikda o‘qitish", "Refleksiya"] },
   { id: "vosita",  name: "Vositaviy blok", tag: "Nima bilan?",
-    text: "O‘quv-metodik majmua: ishchi dastur, loyiha topshiriqlari banki, metodik qo‘llanma, baholash rubrikalari, raqamli resurslar va maktab amaliyoti.",
-    items: ["Ishchi dastur", "Loyiha banki", "Metodik qo‘llanma", "Rubrikalar", "Raqamli resurslar"] },
+    text: "O‘quv-metodik majmua: ishchi dastur, 15 haftalik semestr taqvimi, loyiha topshiriqlari banki, rubrikali baholash varaqlari va 6 xizmatli interaktiv raqamli platforma.",
+    items: ["Ishchi dastur", "15 haftalik taqvim", "Loyiha banki", "Rubrika (50 ball)", "Interaktiv platforma · 6 xizmat"] },
   { id: "natija",  name: "Natijaviy-diagnostik blok", tag: "Qay darajada?",
-    text: "Kasbiy qobiliyatning besh komponenti past–o‘rta–yuqori darajalarda diagnostika qilinadi. Natija teskari aloqa sifatida maqsadli blokka qaytadi va modelni takomillashtiradi.",
-    items: ["Diagnostik mezonlar", "Past / o‘rta / yuqori daraja", "Teskari aloqa — monitoring"] },
+    text: "Kasbiy qobiliyatning besh komponenti semestr boshida va oxirida diagnostika qilinadi. Natija teskari aloqa sifatida maqsadli blokka qaytadi va modelni takomillashtiradi (V.P. Bespalko).",
+    items: ["16 savolli diagnostika", "Past 0–59% · o‘rta 60–69% · yuqori 70–100%", "Reflektiv esse va portfolio", "Teskari aloqa — monitoring"] },
 ];
 
 const STAGES = [
@@ -141,18 +141,14 @@ const METHODS = [
 ];
 
 const RUBRIC = [
-  { n: "Muammoning dolzarbligi", h: "Tarbiyaviy muammo real amaliyotdan olinganmi, asoslanganmi?" },
-  { n: "Maqsad va mazmun", h: "Maqsad aniq, o‘lchanadigan; mazmun fan mavzusiga mos." },
-  { n: "Metodlar va yoshga moslik", h: "Tanlangan metodlar boshlang‘ich sinf yosh xususiyatlariga mos." },
-  { n: "Mahsulot sifati va ijodkorlik", h: "Mahsulot original va amalda qo‘llash mumkin." },
-  { n: "Taqdimot va refleksiya", h: "Ishonchli himoya, savollarga javob, o‘z ishini tahlil." },
+  { n: "Tarbiyaviy maqsadning aniqligi", h: "Maqsad aniq, o‘lchanadigan va SMART tamoyiliga mos belgilangan." },
+  { n: "Metodlarning yosh xususiyatlariga mosligi", h: "Metodlar boshlang‘ich sinf o‘quvchilarining psixologik va fiziologik xususiyatlariga mos." },
+  { n: "Ijodiy yondashuv", h: "Loyiha original, noan’anaviy yechimlar qo‘llangan." },
+  { n: "Amaliy qo‘llanuvchanlik", h: "Mahsulot real dars yoki tarbiyaviy mashg‘ulotda qo‘llanishi mumkin." },
+  { n: "Taqdimot va himoya mahorati", h: "Loyiha ishonchli, mantiqiy va tushunarli taqdim etilgan." },
 ];
-const RUBRIC_LEVELS = [
-  { s: 5,  n: "Boshlang‘ich" },
-  { s: 10, n: "Qoniqarli" },
-  { s: 15, n: "Yaxshi" },
-  { s: 20, n: "Namunali" },
-];
+/* har bir mezon 0–10 ball: past 0–5 · o‘rta 6–8 · yuqori 9–10 (jami 50) */
+const RUBRIC_MAX = 10;
 
 const DIAG = [
   { c: "bilim",   q: "Tarbiya nazariyasining asosiy tushunchalarini (usul, vosita, shakl) bemalol tushuntira olaman." },
@@ -206,6 +202,54 @@ const CASES = [
     o: [ { t: "Yakka suhbatda oqibatlarini tushuntirib, haqiqatni aytishga rag‘batlantiraman.", v: 2, a: "Sababini tushunish va halollikni rag‘batlantirish — axloqiy tarbiya asosi." },
          { t: "Baho pasaytiraman, vassalom.", v: 1, a: "Jazo bor, tarbiya yo‘q." },
          { t: "Sinf oldida fosh qilaman.", v: 0, a: "Ommaviy fosh qilish bolani yanada yashirishga undaydi." } ] },
+  { tag: "Uy vazifasi", s: "Bir o‘quvchi ketma-ket uch kun uy vazifasini bajarmay keldi va sababini aytmayapti.",
+    o: [ { t: "Kundalikka «qoniqarsiz» yozib, ota-onani chaqirtiraman.", v: 1, a: "Ota-ona bilan aloqa kerak, lekin sababini bilmay turib jazolash muammoni ochmaydi." },
+         { t: "Yakka suhbatda sababini aniqlab, kerak bo‘lsa ota-ona bilan birga reja tuzaman.", v: 2, a: "Sabab (uydagi sharoit, tushunmaslik, motivatsiya) aniqlangandagina samarali yordam berish mumkin." },
+         { t: "Sinf oldida tanbeh beraman — boshqalar ham o‘rgansin.", v: 0, a: "Ommaviy tanbeh bolani kamsitadi va o‘qishga bo‘lgan qiziqishni so‘ndiradi." } ] },
+  { tag: "Bulling", s: "Bir necha o‘quvchi har tanaffusda kichkina bo‘yli sinfdoshini masxara qilib, narsalarini yashirmoqda.",
+    o: [ { t: "Bolalar o‘zlari kelishib olishadi, aralashmayman.", v: 0, a: "Bulling o‘z-o‘zidan to‘xtamaydi — pedagogning sukuti tajovuzni qonunlashtiradi." },
+         { t: "Jabrlanuvchini himoya qilib, tajovuzkorlar va ularning ota-onalari bilan ishlayman, sinfda empatiya mashg‘ulotlari o‘tkazaman.", v: 2, a: "Kompleks yondashuv: himoya, tajovuz sababi bilan ishlash va sinf madaniyatini o‘zgartirish." },
+         { t: "Tajovuzkorlarni direktorga jo‘nataman.", v: 1, a: "Ma’muriy chora kerak bo‘lishi mumkin, ammo tarbiyaviy ish va sinf muhiti o‘zgarmaydi." } ] },
+  { tag: "Imtihon stressi", s: "Nazorat ishi oldidan a’lochi o‘quvchi yig‘lab, «Yomon baho olsam, uyda urishadi» deyapti.",
+    o: [ { t: "Tinchlantirib, nafas mashqi qildiraman; keyin ota-onasi bilan baho va bosim haqida xolis suhbatlashaman.", v: 2, a: "Bolaning hissiy holatini barqarorlashtirish va stress manbai — oila bilan ishlash zarur." },
+         { t: "«Yig‘lama, hammasi yaxshi bo‘ladi», deb ishni davom ettiraman.", v: 1, a: "Yupatish yaxshi, ammo stress sababi e’tiborsiz qoladi." },
+         { t: "Nazorat ishidan ozod qilaman.", v: 0, a: "Muammodan qochish bolaga qiyinchilik bilan kurashishni o‘rgatmaydi." } ] },
+  { tag: "Madaniy farqlar", s: "Sinfga boshqa millatdagi oiladan o‘quvchi keldi; ba’zi bolalar uning talaffuzi ustidan kulmoqda.",
+    o: [ { t: "Kulganlarga qattiq tanbeh beraman.", v: 1, a: "Tanbeh vaqtincha to‘xtatadi, lekin bolalar farqlilikni qadrlashni o‘rganmaydi." },
+         { t: "Bu haqda gapirmayman — e’tibor tortmaslik kerak.", v: 0, a: "Sukut kamsitishni davom ettiradi, yangi o‘quvchi yakkalanadi." },
+         { t: "«Xalqlar do‘stligi» mashg‘uloti o‘tkazib, yangi o‘quvchiga o‘z madaniyatini tanishtirish imkonini beraman.", v: 2, a: "Bag‘rikenglik tarbiyasi: farqlilik qiziqish va hurmat manbaiga aylanadi." } ] },
+  { tag: "Raqamli xavfsizlik", s: "O‘quvchi internetda notanish odam bilan yozishayotganini va u «uchrashaylik» deganini aytib qoldi.",
+    o: [ { t: "Ota-onani darhol xabardor qilib, butun sinf bilan raqamli xavfsizlik qoidalarini o‘rganaman.", v: 2, a: "Bolaning xavfsizligi birinchi o‘rinda; profilaktik mashg‘ulot boshqalarni ham himoya qiladi." },
+         { t: "Telefondan foydalanishni taqiqlashni maslahat beraman.", v: 1, a: "Taqiq xavfni yashiradi, lekin bolani xavfni tanishga o‘rgatmaydi." },
+         { t: "Bu oilaviy masala — maktabga aloqasi yo‘q.", v: 0, a: "Pedagog bolaning xavfsizligiga befarq bo‘la olmaydi." } ] },
+  { tag: "Yangi o‘quvchi", s: "Chorak o‘rtasida sinfga kelgan o‘quvchi bir hafta davomida hech kim bilan gaplashmay, yolg‘iz o‘tiribdi.",
+    o: [ { t: "O‘zi moslashib ketadi, vaqt kerak.", v: 1, a: "Vaqt kerak, ammo yordamsiz moslashuv cho‘zilib, bola yolg‘izlanib qoladi." },
+         { t: "Unga mehribon sherik (tyutor) biriktirib, juftlik va guruh topshiriqlariga jalb qilaman.", v: 2, a: "Hamkorlikdagi faoliyat yangi o‘quvchini tabiiy ravishda jamoaga olib kiradi." },
+         { t: "Sinf oldiga chiqarib, o‘zini tanishtirishni talab qilaman.", v: 0, a: "Tortinchoq bolaga majburiy ommaviy chiqish qo‘shimcha stress beradi." } ] },
+  { tag: "Giperfaol o‘quvchi", s: "O‘quvchi darsda bir joyda o‘tira olmaydi, tez-tez gapga aralashib, boshqalarni chalg‘itmoqda.",
+    o: [ { t: "Unga harakatli vazifalar (tarqatma tarqatish, doskaga yozish) berib, qisqa topshiriqlarga bo‘laman.", v: 2, a: "Bolaning energiyasini foydali faoliyatga yo‘naltirish — individual yondashuvning namunasi." },
+         { t: "Har safar tanbeh berib, joyiga o‘tqazaman.", v: 0, a: "Doimiy tanbeh salbiy e’tiborni kuchaytiradi va xulqni yaxshilamaydi." },
+         { t: "Oxirgi partaga o‘tqazaman.", v: 1, a: "Chalg‘itish kamayadi, lekin bola dars jarayonidan uzoqlashadi." } ] },
+  { tag: "Ekologik tarbiya", s: "Ekskursiyada o‘quvchilar daraxt shoxlarini sindirib, gullarni yulib o‘ynashmoqda.",
+    o: [ { t: "To‘xtatib, ekskursiyani tugataman.", v: 1, a: "Zarar to‘xtaydi, ammo tabiatga mas’uliyat hissi shakllanmaydi." },
+         { t: "To‘xtatib, «Daraxt ham tirik» suhbati va daraxt ekish aksiyasini rejalashtiraman.", v: 2, a: "Tushuntirish va amaliy ijobiy faoliyat ekologik ongni shakllantiradi." },
+         { t: "Bolalar-da, e’tibor bermayman.", v: 0, a: "Befarqlik tabiatga nisbatan iste’molchi munosabatni mustahkamlaydi." } ] },
+  { tag: "Mag‘lubiyat", s: "Sinflararo musobaqada yutqazgan jamoa a’zosi alamidan sheriklarini ayblab, baqirmoqda.",
+    o: [ { t: "Hissiyotini tan olib, keyin jamoa bilan nima o‘rganganimizni birga tahlil qilamiz.", v: 2, a: "Mag‘lubiyat — refleksiya va jamoaviy o‘sish uchun tarbiyaviy imkoniyat." },
+         { t: "«Yig‘isi bor bola» deb, kelasi safar jamoaga olmayman.", v: 0, a: "Bolani chetlatish uning hissiy rivojlanishiga zarar yetkazadi." },
+         { t: "«Bu bor-yo‘g‘i o‘yin» deb tinchlantiraman.", v: 1, a: "Tinchlantirish yaxshi, ammo hissiyotni boshqarishga o‘rgatilmaydi." } ] },
+  { tag: "Nutq madaniyati", s: "O‘quvchi tanaffusda sinfdoshiga qo‘pol, haqoratli so‘z aytdi.",
+    o: [ { t: "Sinf oldida uyaltiraman.", v: 0, a: "Ommaviy uyaltirish bolada qarshilik va yashirin tajovuzni kuchaytiradi." },
+         { t: "Yakka suhbatda so‘zning ta’sirini tushuntirib, uzr so‘rash yo‘lini topishga yordam beraman.", v: 2, a: "Bola o‘z so‘zining oqibatini anglaydi va munosabatni tiklashni o‘rganadi." },
+         { t: "Ota-onasiga yozma ogohlantirish yuboraman.", v: 1, a: "Hamkorlik kerak, lekin bola bilan to‘g‘ridan-to‘g‘ri tarbiyaviy ish bo‘lmasa, natija sust." } ] },
+  { tag: "Mehnat tarbiyasi", s: "Sinf navbatchiligida ba’zi o‘quvchilar «bu farroshning ishi» deb tozalashdan bosh tortmoqda.",
+    o: [ { t: "Navbatchilikni o‘zim bajarib qo‘ya qolaman.", v: 0, a: "Pedagog namunasi kerak, lekin bolalar mas’uliyatdan ozod bo‘lib qoladi." },
+         { t: "«Bizning sinf — bizning uy» loyihasini boshlab, vazifalarni o‘yin shaklida taqsimlayman.", v: 2, a: "Mehnatni ma’noli va jamoaviy faoliyatga aylantirish mehnatsevarlikni tarbiyalaydi." },
+         { t: "Bosh tortganlarga qo‘shimcha navbatchilik yozaman.", v: 1, a: "Jazo sifatidagi mehnat unga nisbatan salbiy munosabatni kuchaytiradi." } ] },
+  { tag: "Oilaviy qiyinchilik", s: "Ota-onasi ajrashayotgan o‘quvchi so‘nggi haftalarda tushkun, darsda uxlab qolmoqda.",
+    o: [ { t: "Ehtiyotkorlik bilan yakka suhbatlashib, maktab psixologi va oila bilan hamkorlikda qo‘llab-quvvatlayman.", v: 2, a: "Bolaga xavfsiz kattalar va mutaxassis yordami kerak; oila bilan nozik hamkorlik zarur." },
+         { t: "Baholarini pasaytirib, ogohlantiraman.", v: 0, a: "Bolaning og‘ir holatini inobatga olmaslik muammoni chuqurlashtiradi." },
+         { t: "Shaxsiy masala — e’tibor bermayman, faqat uxlamasin deyman.", v: 1, a: "Intizom tiklanadi, lekin bola hissiy yordamsiz qoladi." } ] },
 ];
 
 const QUIZ = [
@@ -224,6 +268,14 @@ const QUIZ = [
   { q: "Oraliq nazorat taqvimning qaysi haftasida?", o: ["4-hafta", "8-hafta", "11-hafta", "14-hafta"], a: 1, f: "8-hafta — semestr o‘rtasi, konsultatsiya va yo‘nalishni tuzatish." },
   { q: "Kommunikativ komponentni eng ko‘p qaysi loyiha rivojlantiradi?", o: ["Interaktiv metodlar to‘plami", "Ota-onalar bilan ishlash rejasi", "Ijodiy ustaxona", "Mehr-oqibat soati"], a: 1, f: "Ota-onalar bilan hamkorlik — muloqot ko‘nikmasining eng to‘g‘ridan-to‘g‘ri mashqi." },
   { q: "Qaysi biri vositaviy blokka kiradi?", o: ["Ijtimoiy buyurtma", "Baholash rubrikalari", "Diagnostik daraja", "Tarbiya nazariyasi"], a: 1, f: "Vositaviy blok: O‘MM, loyiha banki, rubrikalar, raqamli resurslar." },
+  { q: "Tajriba-sinov ishlarida nechta talaba qatnashgan?", o: ["30 ta", "50 ta", "60 ta", "100 ta"], a: 1, f: "50 nafar talaba: tajriba guruhi 25, nazorat guruhi 25." },
+  { q: "Tajriba guruhining yakuniy o‘rtacha natijasi qancha?", o: ["49,8%", "55,0%", "62,8%", "70,4%"], a: 2, f: "TG 62,8%, NG 49,8% — boshida mos ravishda 44,4% va 44,3% edi." },
+  { q: "Metodikaning pedagogik samaradorligi necha foiz punktga teng?", o: ["5,5", "10,0", "13,0", "18,4"], a: 2, f: "S = 62,8% − 49,8% = 13,0 foiz punkt." },
+  { q: "Natijalarning statistik ishonchliligi qaysi mezon bilan tasdiqlangan?", o: ["Pirson χ²", "Student t-mezoni", "Fisher φ*", "Spirmen korrelyatsiyasi"], a: 1, f: "t = 5,16 > t(krit) = 2,01; p < 0,001." },
+  { q: "Tajriba guruhida eng katta o‘sish qaysi komponentda kuzatilgan?", o: ["Bilim", "Kommunikativ", "Shaxsiy-psixologik", "Barchasida teng"], a: 1, f: "Kommunikativ +20,8; amaliy +20,0; ijodiy +18,4 foiz punkt." },
+  { q: "Loyiha baholash rubrikasida maksimal ball nechaga teng?", o: ["25", "50", "100", "10"], a: 1, f: "5 mezon × 0–10 ball = 50 ball." },
+  { q: "«Oltin standart PBL» modeli nechta asosiy elementdan iborat?", o: ["5 ta", "6 ta", "7 ta", "8 ta"], a: 2, f: "Buck ta’lim instituti modeli loyihaning 7 elementini ajratadi." },
+  { q: "W. Kilpatrikning «Loyihalash metodi» maqolasi qachon chop etilgan?", o: ["1896-yil", "1918-yil", "1932-yil", "1956-yil"], a: 1, f: "1918-yil, Kolumbiya universiteti pedagogika kolleji." },
 ];
 
 /* I bob — adabiyotlar tahlili: ilmiy manbalar xaritasi */
@@ -255,21 +307,159 @@ const SCHOLARS = [
   { g: "sharq", n: "Yusuf Xos Hojib",    w: "«Qutadg‘u bilig» — odob va ma’naviy kamolot." },
   { g: "sharq", n: "Alisher Navoiy",     w: "Muallim siymosi, ma’naviy-axloqiy qarashlar." },
   { g: "sharq", n: "Abdulla Avloniy",    w: "«Tarbiya biz uchun yo hayot — yo mamot...»" },
+  { g: "xorij", n: "D.A. Kolb",          w: "Tajribaviy o‘rganish sikli (1984): tajriba → refleksiya → tushuncha → sinov." },
+  { g: "xorij", n: "E. Deci · R. Ryan",  w: "O‘z-o‘zini belgilash nazariyasi: ichki motivatsiya va avtonomiya." },
+  { g: "xorij", n: "J. Krajcik · N. Shin", w: "Cambridge handbook: PBL’ning o‘quv fanlaridagi asoslari (2014, 2022)." },
+  { g: "xorij", n: "S. Bell",            w: "PBL — XXI asr ko‘nikmalari uchun (2010)." },
+  { g: "mdh",   n: "V.V. Krayevskiy",    w: "Pedagogikaning umumiy asoslari; ilmiy-pedagogik modellashtirish." },
+  { g: "mdh",   n: "I.A. Zimnyaya",      w: "Tayanch kompetensiyalar — ta’lim natijasining yangi paradigmasi." },
+  { g: "mdh",   n: "V.P. Bespalko",      w: "Pedagogik tizim va teskari aloqa; kompyuter ishtirokidagi ta’lim." },
+  { g: "mdh",   n: "V.I. Zagvyazinskiy", w: "Umumiy pedagogika; pedagogik tadqiqot metodologiyasi." },
+  { g: "mdh",   n: "S.T. Shatskiy · A.S. Makarenko", w: "Bolaning real hayotiy faoliyat va jamoa orqali tarbiyasi." },
+  { g: "uz",    n: "M.K. Holiqova",      w: "Loyiha faoliyati asosida bo‘lajak o‘qituvchi professional kreativligi." },
+  { g: "uz",    n: "R.I. Btemirova",     w: "Loyiha usuli — zamonaviy ta’limning eng muhim usullaridan biri." },
+  { g: "uz",    n: "R. Ishmuhamedov",    w: "Ta’limda innovatsion texnologiyalar (A. Abduqodirov, A. Pardayev bilan)." },
 ];
 
+
+/* Dissertatsiya ro‘yxati — 30 manba. g: huquq · uz · rus · xorij */
 const BIBLIO = [
-  "Abdullayeva B.S., Tursunova M.B., Xaydarova M.X. Boshlang‘ich ta’limda tarbiya fani. Darslik. — T.: 2022.",
-  "Abdullayeva Sh. Umumiy pedagogika. O‘quv qo‘llanma. — T.: O‘qituvchi, 2021.",
-  "Salayeva M.S. Umumiy pedagogika. Darslik. — T.: Nodirabegim, 2021. — 598 b.",
-  "Ismatova N. va boshq. Tarbiya 1, 2, 3, 4. Darslik. — T.: G‘afur G‘ulom nomidagi NMIU, 2022.",
-  "Sarsenbayeva R.M. Tarbiyaviy ishlar metodikasi. O‘quv qo‘llanma. — T.: 2019.",
-  "Ishmuxamedov R., Abduqodirov A. Tarbiyada innovatsion texnologiyalar. — T.: 2010.",
-  "Mavlonova R.A., Vohidova N.H., Raxmonqulova N.H. Pedagogika nazariyasi va tarixi. Darslik. — T.: Fan va texnologiyalar, 2010.",
-  "Azizxo‘jayeva N.N. Pedagogik texnologiya va pedagogik mahorat. — T.: TDPU, 2003.",
-  "Axmedjanov M.M., Xo‘jayev B.Q., Hasanova Z.D. Pedagogik mahorat.",
-  "Xoliqov A. Pedagogik mahorat. O‘quv qo‘llanma. — T.: Iqtisod-Moliya, 2010.",
-  "Begimqulov U.Sh. Pedagogik ta’lim jarayonlarini axborotlashtirishni tashkil etish va boshqarish nazariyasi va amaliyoti: ped. fan. dok. ... diss. — T., 2007.",
-  "Кан-Калик В.А. Учителю о педагогическом общении. — М.: Просвещение, 1987. — 190 с.",
-  "Кузьмина Н.В., Варфоломеева Л.Е., Жаринова Е.Н. Акмеологические основы развития коммуникативной культуры и творческой готовности бакалавра, магистра, специалиста. — СПб., 2015. — 315 с.",
-  "Грехнев В.С. Культура педагогического общения. — М.: Просвещение, 1990. — 155 с.",
+  { g: "huquq", t: "O‘zbekiston Respublikasi Prezidentining Qarori. «Oliy ta’lim tizimini yanada rivojlantirish chora-tadbirlari to‘g‘risida». 20.04.2017, PQ-2909-son. — O‘zbekiston Respublikasi qonun hujjatlari to‘plami, 2017, 18-son, 313-modda." },
+  { g: "huquq", t: "O‘zbekiston Respublikasi Prezidentining Qarori. «Oliy ta’lim muassasalarida ta’lim sifatini oshirish va ularning mamlakatda amalga oshirilayotgan keng qamrovli islohotlarda faol ishtirokini ta’minlash bo‘yicha qo‘shimcha chora-tadbirlar to‘g‘risida». 05.06.2018, PQ-3775-son." },
+  { g: "huquq", t: "O‘zbekiston Respublikasi Prezidentining Qarori. «Pedagogik ta’lim sohasini yanada rivojlantirish chora-tadbirlari to‘g‘risida». 27.02.2020, PQ-4623-son." },
+  { g: "huquq", t: "O‘zbekiston Respublikasi Prezidentining Farmoni. «O‘zbekiston Respublikasi oliy ta’lim tizimini 2030-yilgacha rivojlantirish konsepsiyasini tasdiqlash to‘g‘risida». 08.10.2019, PF-5847-son." },
+  { g: "huquq", t: "O‘zbekiston Respublikasi Prezidentining Farmoni. «O‘zbekistonning yangi taraqqiyot davrida ta’lim-tarbiya va ilm-fan sohalarini yanada rivojlantirishning asosiy yo‘nalishlari to‘g‘risida». 06.11.2020, PF-6108-son." },
+  { g: "huquq", t: "O‘zbekiston Respublikasi Prezidentining Farmoni. «“Raqamli O‘zbekiston — 2030” strategiyasini tasdiqlash va uni samarali amalga oshirish chora-tadbirlari to‘g‘risida». 05.10.2020, PF-6079-son." },
+  { g: "huquq", t: "O‘zbekiston Respublikasi Qonuni. «Ta’lim to‘g‘risida». 23.09.2020, O‘RQ-637-son." },
+  { g: "uz",    t: "Kasbiy kompetentlikni shakllantirishda zamonaviy pedagogik yondashuvlarning didaktik imkoniyatlari // Yangi davr ilm-fani: inson uchun innovatsion g‘oya va yechimlar. III Respublika ilmiy-amaliy anjumani materiallari to‘plami. 2-jild, 3-son. — 2026-yil, fevral." },
+  { g: "uz",    t: "Holiqova M.K. Pedagogik kadrlar tayyorlashda loyiha faoliyati asosida bo‘lajak o‘qituvchilarning professional kreativligini shakllantirish // Science and Education ilmiy jurnali, 2026." },
+  { g: "xorij", t: "Kolb D.A. Experiential Learning: Experience as the Source of Learning and Development. — Englewood Cliffs, NJ: Prentice-Hall, 1984." },
+  { g: "uz",    t: "Holiqova M.K. Pedagogik kadrlar tayyorlashda loyiha faoliyati asosida bo‘lajak o‘qituvchilarning professional kreativligini shakllantirish // Science and Education ilmiy jurnali, 2026. — B. 3–9." },
+  { g: "uz",    t: "Btemirova R.I. Loyiha usuli — zamonaviy ta’limning eng muhim usullaridan biri sifatida // Pedagogik mahorat, ilmiy-metodik jurnal." },
+  { g: "uz",    t: "Btemirova R.I. Loyiha usuli zamonaviy matematikani o‘qitishning eng muhim usullaridan biri sifatida // Pedagogika va psixologiya muammolari ilmiy jurnali." },
+  { g: "uz",    t: "Pedagogik deontologiya va kompetentlik: o‘quv-metodik qo‘llanma. — Toshkent: Turon-Iqbol, 2024." },
+  { g: "huquq", t: "O‘zbekiston Respublikasi Prezidentining «Ta’lim-tarbiya sifatini tubdan yaxshilash va oliy ta’lim tizimini yanada rivojlantirish chora-tadbirlari to‘g‘risida»gi Farmoni." },
+  { g: "uz",    t: "Yo‘ldoshev J.G‘., Usmonov S.A. Pedagogik texnologiya asoslari. — Toshkent: O‘qituvchi, 2021." },
+  { g: "uz",    t: "Ishmuhamedov R., Abduqodirov A., Pardayev A. Ta’limda innovatsion texnologiyalar. — Toshkent: Iste’dod, 2020." },
+  { g: "uz",    t: "Shatskiy S.T., Makarenko A.S. merosida ta’lim-tarbiya muhitining rivojlantiruvchi ahamiyati // Pedagogika nazariyasi va tarixi bo‘yicha ilmiy-uslubiy to‘plam." },
+  { g: "xorij", t: "Kilpatrick W.H. The Project Method // Teachers College Record. — Columbia University, 1918." },
+  { g: "rus",   t: "Краевский В.В. Общие основы педагогики: учебник для студентов высших педагогических учебных заведений. — М.: Академия, 2003." },
+  { g: "rus",   t: "Кузнецова А.Г. Развитие методологии системного подхода в отечественной педагогике. — Хабаровск: Изд-во ХК ИППК ПК, 2001." },
+  { g: "rus",   t: "Загвязинский В.И., Емельянова И.Н. Общая педагогика. — М.: Высшая школа, 2012." },
+  { g: "rus",   t: "Зимняя И.А. Ключевые компетенции — новая парадигма результата образования // Высшее образование сегодня. — 2003. — № 5. — С. 34–44." },
+  { g: "rus",   t: "Хуторской А.В. Ключевые компетенции. Технология конструирования // Народное образование. — 2003. — № 5. — С. 55–61." },
+  { g: "rus",   t: "Полат Е.С. (ред.) Новые педагогические и информационные технологии в системе образования. 4-е изд. — М.: Академия, 2009." },
+  { g: "xorij", t: "Krajcik J.S., Shin N. Project-based learning // R.K. Sawyer (Ed.), The Cambridge Handbook of the Learning Sciences. 2nd ed. — Cambridge University Press, 2014. — P. 275–297." },
+  { g: "rus",   t: "Беспалько В.П. Образование и обучение с участием компьютеров (педагогика третьего тысячелетия). — М.: МПСИ; Воронеж: НПО «МОДЭК», 2002." },
+  { g: "xorij", t: "Bell S. Project-based learning for the 21st century: Skills for the future // The Clearing House. — 2010. — 83(2). — P. 39–43." },
+  { g: "xorij", t: "Krajcik J.S., Shin N. Project-based learning // R.K. Sawyer (Ed.), The Cambridge Handbook of the Learning Sciences. 3rd ed. — Cambridge University Press, 2022." },
+  { g: "xorij", t: "UNESCO. Global Education Monitoring Report 2023: Technology in education — A tool on whose terms? — Paris: UNESCO, 2023." },
+];
+
+/* =========================================================
+   I bob — nazariy asoslar
+   ========================================================= */
+const PRINCIPLES = [
+  { n: "Muammolilik", d: "O‘quv jarayoni real yoki realga yaqin muammoni hal qilishga qaratiladi — bu talaba tafakkurini faollashtiradi." },
+  { n: "Mustaqillik va faollik", d: "Talaba bilim va ko‘nikmani o‘zi izlab topadi; pedagog yo‘naltiruvchi — fasilitator vazifasini bajaradi." },
+  { n: "Amaliy yo‘naltirilganlik", d: "Loyiha natijasi aniq amaliy mahsulot: model, hisobot, dastur yoki taqdimot ko‘rinishida bo‘ladi." },
+  { n: "Integrativlik", d: "Loyiha bir necha fan sohasidagi bilimlarni birlashtiradi va fanlararo aloqadorlikni ta’minlaydi." },
+  { n: "Hamkorlik", d: "Guruhda ishlash, vazifalarni taqsimlash va o‘zaro javobgarlik ko‘nikmalari rivojlanadi." },
+  { n: "Reflektivlik", d: "Yakunda talaba o‘z faoliyatini tahlil qiladi: erishilgan natija va yo‘l qo‘yilgan xatolarni baholaydi." },
+];
+
+const COMPARE = [
+  ["Bilim manbai",        "O‘qituvchi, darslik",       "Mustaqil izlanish, ko‘p manbali tadqiqot"],
+  ["Talabaning roli",     "Passiv qabul qiluvchi",     "Faol tadqiqotchi va ijodkor"],
+  ["O‘qituvchining roli", "Bilim uzatuvchi",           "Fasilitator, konsultant, mentor"],
+  ["Baholash predmeti",   "Faqat nazariy bilim",       "Jarayon + amaliy mahsulot + refleksiya"],
+  ["Natija shakli",       "Test, yozma ish",           "Real mahsulot: model, loyiha, taqdimot"],
+  ["Motivatsiya turi",    "Tashqi — baho uchun",       "Ichki — natija va qiziqish uchun"],
+];
+
+const ABILITY_VS = [
+  ["Mohiyati",          "Individual-psixologik salohiyat, ichki imkoniyat", "Me’yoriy belgilangan bilim-ko‘nikma majmui"],
+  ["Yo‘nalganligi",     "Shaxsga yo‘naltirilgan (subyektiv)",               "Faoliyatga yo‘naltirilgan (normativ)"],
+  ["Shakllanish manbai","Tug‘ma moyillik + maqsadli mashq",                 "Ta’lim dasturi, standart talablari"],
+  ["O‘lchanishi",       "Bilvosita, dinamikada baholanadi",                 "Aniq mezonlar asosida baholanadi"],
+  ["Loyihadagi o‘rni",  "Rivojlantirish obyekti",                           "Erishilishi kerak bo‘lgan me’yor"],
+];
+
+const GOLD = ["Muhim bilim va ko‘nikma", "Qiyin muammo yoki savol", "Chuqur so‘rov-tadqiqot", "Haqiqiylik: talaba ovozi va tanlovi", "Refleksiya", "Tanqid va qayta ishlash", "Ommaviy taqdimot"];
+
+const THEORISTS = [
+  { y: "1918", n: "J. Dewey · W. Kilpatrick", d: "«Amal qilish orqali o‘rganish» va «Loyihalash metodi» — PBL’ning tug‘ilishi." },
+  { y: "1920–30", n: "S.T. Shatskiy · A.S. Makarenko", d: "Bolaning real hayotiy vaziyat va jamoa orqali tarbiyasi." },
+  { y: "1934", n: "L.S. Vygotskiy", d: "Yaqin rivojlanish zonasi: pedagog yordamida talaba o‘z chegarasidan o‘tadi." },
+  { y: "1984", n: "D.A. Kolb", d: "Tajribaviy o‘rganish sikli: tajriba → refleksiya → umumlashtirish → sinov." },
+  { y: "1985", n: "E. Deci · R. Ryan", d: "O‘z-o‘zini belgilash nazariyasi: avtonomiya, kompetentlik, aloqadorlik." },
+  { y: "2015", n: "Buck instituti", d: "«Oltin standart PBL» — sifatli loyihaning yetti elementi." },
+];
+
+const CONDITIONS = [
+  { n: "Tashkiliy-metodik ta’minot", d: "O‘quv rejasida loyiha soatlari, kasbga mos mavzular, oldindan e’lon qilingan mezonlar, fasilitator-pedagog.", imp: [3, 2, 2] },
+  { n: "Moddiy-texnik baza", d: "Raqamli resurslar, masofaviy hamkorlik platformalari, jihozlar va dasturiy ta’minot.", imp: [2, 3, 2] },
+  { n: "Motivatsion-psixologik muhit", d: "Xatodan qo‘rqmaslik, fikrni erkin bildirish, har bir talabaga individual hurmat.", imp: [2, 2, 3] },
+  { n: "Baholash va monitoring tizimi", d: "Faqat mahsulot emas, jarayon ham baholanadi: hissa, faollik, mustaqillik.", imp: [3, 3, 2] },
+  { n: "Ishlab chiqarish va ijtimoiy sheriklik", d: "Maktablar bilan hamkorlik: loyihani real sharoitda sinash, ekspert bilan muloqot.", imp: [2, 3, 3] },
+];
+const COND_COLS = ["Bilim", "Amaliy", "Ijodiy"];
+
+const OBSTACLES = [
+  ["O‘qituvchilarning loyiha metodikasi bo‘yicha tayyorgarligi yetarli emas", "Maxsus malaka oshirish kurslari va treninglar"],
+  ["O‘quv rejasida loyiha ishlariga vaqt yetishmaydi", "Dasturlarni qayta ko‘rib, loyiha soatlarini rasman kiritish"],
+  ["Talabalar boshida mustaqil ishlashga tayyor emas", "«Oddiydan murakkabga» tamoyili bilan bosqichma-bosqich joriy etish"],
+  ["Baholash mezonlari noaniq", "Rubrikali baholashni ishlab chiqib, oldindan e’lon qilish"],
+  ["Moddiy-texnik ta’minot yetishmaydi", "Raqamli va ochiq manbali resurslardan kengroq foydalanish"],
+];
+
+/* =========================================================
+   III bob — tajriba-sinov natijalari (%)
+   ========================================================= */
+const EXP = {
+  n: { tg: 25, ng: 25 },
+  comps: [
+    { key: "bilim",   base: [46.8, 46.2], fin: [64.4, 54.4] },
+    { key: "amaliy",  base: [43.2, 43.8], fin: [63.2, 48.6] },
+    { key: "shaxsiy", base: [45.6, 45.0], fin: [60.8, 50.2] },
+    { key: "komm",    base: [44.8, 45.4], fin: [65.6, 51.4] },
+    { key: "ijodiy",  base: [41.6, 41.2], fin: [60.0, 44.4] },
+  ],
+  avg: { base: [44.4, 44.3], fin: [62.8, 49.8], growth: [18.4, 5.5] },
+  /* talabalar soni: past · o‘rta · yuqori */
+  levels: { tg: [1, 18, 6], ng: [7, 17, 1] },
+  t: { emp: 5.16, krit: 2.01, s1: 8.6, s2: 9.2 },
+};
+
+/* =========================================================
+   Platforma xizmatlari — g‘oya generatori
+   ========================================================= */
+const GEN_TOPICS = [
+  { k: "axloq",  n: "Axloqiy tarbiya", val: "mehr-oqibat, halollik va hamdardlik",
+    names: ["«Mehr-oqibat» tarbiyaviy soati", "«Halollik saboqlari» interaktiv darsi", "«Yaxshilik zanjiri» sinf aksiyasi"],
+    prod: ["tarbiyaviy soat ishlanmasi va savol kartochkalari", "rolli o‘yin stsenariysi va tahlil varaqasi", "sinf aksiyasi rejasi va kundalik-plakat"] },
+  { k: "milliy", n: "Milliy qadriyatlar", val: "mehmonnavozlik, kattalarga hurmat va oila qadriyatlari",
+    names: ["«Mehmonnavozlik — bizning udum» tadbiri", "«Bobolar merosi» mini-ko‘rgazmasi", "«Navro‘z saboqlari» sinf bayrami"],
+    prod: ["tadbir stsenariysi va slaydlar", "ko‘rgazma eksponatlari va ekskursovod matni", "bayram stsenariysi va ota-onalar uchun taklifnoma"] },
+  { k: "estetik", n: "Estetik va mehnat tarbiyasi", val: "go‘zallikni his qilish, mehnatsevarlik va ijodkorlik",
+    names: ["«Qo‘li gul» ijodiy ustaxonasi", "«Tabiat ranglari» ekspeditsiyasi", "«Bizning sinf — bizning uy» loyihasi"],
+    prod: ["ustaxona mashg‘uloti rejasi va namunaviy buyum", "ekspeditsiya marshruti va kuzatuv daftari", "navbatchilik o‘yini va sinf bezagi loyihasi"] },
+  { k: "oila",   n: "Oila–maktab hamkorligi", val: "oila va maktab o‘rtasidagi ishonch va hamkorlik",
+    names: ["«Ota-ona — sinfning do‘sti» uchrashuvi", "«Oilaviy an’analar» albomi", "«Bir kun maktabda» ochiq eshiklar kuni"],
+    prod: ["uchrashuv stsenariysi va tarqatma", "oilaviy albom shabloni va taqdimot", "ochiq kun dasturi va so‘rovnoma"] },
+  { k: "muhit",  n: "Sinf psixologik muhiti", val: "do‘stona muhit, empatiya va o‘zaro yordam",
+    names: ["«Do‘stlik daraxti» trening-o‘yini", "«Kayfiyat xaritasi» kundalik mashqi", "«Biz — jamoa» o‘yin-mashqlar to‘plami"],
+    prod: ["trening rejasi va o‘yin-mashqlar bazasi", "kayfiyat xaritasi shabloni va yo‘riqnoma", "8–10 ta o‘yin-mashq to‘plami"] },
+];
+const GEN_SKILL_GOAL = {
+  bilim:   "ilmiy manbalar asosida nazariy jihatdan asoslangan",
+  amaliy:  "real sinfda o‘tkazishga tayyor, bosqichma-bosqich tuzilgan",
+  shaxsiy: "o‘quvchilarning yosh-psixologik xususiyatlarini hisobga olgan",
+  komm:    "o‘quvchi, ota-ona va hamkasblar bilan muloqotga tayangan",
+  ijodiy:  "noan’anaviy g‘oya va raqamli vositalar bilan boyitilgan",
+};
+const GEN_FORMS = [
+  { k: "ind",   n: "Individual", weeks: "2–3 hafta" },
+  { k: "juft",  n: "Juftlik",    weeks: "3 hafta" },
+  { k: "guruh", n: "Guruh (3–4 kishi)", weeks: "4 hafta" },
 ];
